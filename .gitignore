@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+.next/
+out/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Dados locais (PDFs, caches de modelos e embeddings)
+data/
+*.pdf
+.cache/
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Editores e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
