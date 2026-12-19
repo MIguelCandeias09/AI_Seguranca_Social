@@ -13,7 +13,11 @@ ENV_FILE = Path(__file__).resolve().parents[1] / ".env.local"
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file_encoding="utf-8",
+        extra="ignore",
+        env_ignore_empty=True,
+    )
 
     app_env: AppEnv = "local"
     database_url: SecretStr

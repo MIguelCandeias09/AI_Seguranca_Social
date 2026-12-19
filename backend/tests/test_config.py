@@ -55,6 +55,19 @@ def test_app_env_invalido_falha(monkeypatch: pytest.MonkeyPatch) -> None:
         get_settings()
 
 
+def test_valor_vazio_conta_como_nao_definido(tmp_path: Path) -> None:
+    path = tmp_path / ".env.local"
+    path.write_text("DATABASE_URL=postgresql://x\nSUPABASE_SERVICE_KEY=\n", encoding="utf-8")
+    assert get_settings(path).supabase_service_key is None
+
+
+def test_env_local_com_bom(tmp_path: Path) -> None:
+    # O PowerShell 5.1 grava UTF-8 com BOM; o python-dotenv descarta-o, e assim tem de continuar.
+    path = tmp_path / ".env.local"
+    path.write_text("DATABASE_URL=postgresql://bom\n", encoding="utf-8-sig")
+    assert get_settings(path).database_url.get_secret_value() == "postgresql://bom"
+
+
 def test_segredos_nao_aparecem_impressos(env_file: Path) -> None:
     dumped = str(get_settings(env_file).model_dump())
     assert "segredo" not in dumped
