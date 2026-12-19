@@ -5,6 +5,11 @@ O ponto de partida é o plano de stack (ver `README.md`); aqui só entra o que o
 
 ---
 
+## D-004 · Primeiro uso pessoal, lançar só depois de testar (2026-12-19)
+- **Contexto:** o Miguel quer testar o sistema várias vezes antes de decidir lançar.
+- **Decisão:** desenvolve-se e testa-se tudo em local, só para uso pessoal. A fase 2 (demo pública e deploy) e tudo o que precise de estar online só avançam quando o Miguel decidir lançar, com base nas opiniões recolhidas.
+- **Porquê:** aprender e validar a qualidade sem custos nem exposição.
+
 ## D-003 · Specs leves, escritas pelo Claude (2026-12-19)
 - **Contexto:** o spec-driven development "clássico" tem fases de aprovação que atrasam um projeto de uma pessoa.
 - **Decisão:** uma spec por feature num só ficheiro, sem aprovações. O Claude escreve e mantém specs, registo e decisões; o Miguel lê e comenta.

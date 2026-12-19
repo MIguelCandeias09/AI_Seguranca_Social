@@ -21,6 +21,7 @@ Objetivo: perguntar num terminal/API e receber uma resposta citada e verificada,
 **Portão:** Recall@10 ≥ 0,85 e citações 100% válidas no conjunto v0; tabela de ablações 0 a 3 preenchida.
 
 ## Fase 2 · Demo pública
+Só avança quando o Miguel decidir lançar (ver D-004).
 Objetivo: um site com o modo pergunta, a correr na cloud em free tiers, só com dados públicos.
 
 | Spec | Feature | Estado |
