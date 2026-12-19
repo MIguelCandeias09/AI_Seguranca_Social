@@ -1,7 +1,7 @@
 ---
 id: 001
 titulo: Fundações do repositório
-estado: pronta
+estado: em curso
 fase: 1
 depende_de: []
 ---
@@ -64,3 +64,4 @@ Ter um repositório onde qualquer peça nova se encaixa sem discussão: estrutur
 
 ## Registo
 - 2026-12-19: spec criada a partir do plano de stack. Supabase em vez de Neon (D-001).
+- 2026-12-19: início. No PC já existem Python 3.12 e Docker 28.4; faltam uv e Supabase CLI (instalar com confirmação).
