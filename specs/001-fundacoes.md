@@ -49,9 +49,9 @@ Ter um repositório onde qualquer peça nova se encaixa sem discussão: estrutur
 - SQL à mão em migrações do Supabase (sem ORM no início). Mais fácil de perceber o que o pgvector e o full-text fazem.
 
 ## Tarefas
-- [ ] Criar estrutura de pastas e `pyproject.toml` (Python 3.12, uv)
-- [ ] Configurar ruff, pyright e pytest
-- [ ] `app/config.py` com pydantic-settings e teste
+- [x] Criar estrutura de pastas e `pyproject.toml` (Python 3.12, uv)
+- [x] Configurar ruff, pyright e pytest
+- [x] `app/config.py` com pydantic-settings e teste
 - [ ] `supabase init`, primeira migração: `create extension vector; create extension unaccent;`
 - [ ] `app/db.py` com pool de ligações e teste que faz `select 1`
 - [ ] Workflow `ci.yml` (lint, tipos, testes)
@@ -65,3 +65,6 @@ Ter um repositório onde qualquer peça nova se encaixa sem discussão: estrutur
 ## Registo
 - 2026-12-19: spec criada a partir do plano de stack. Supabase em vez de Neon (D-001).
 - 2026-12-19: início. No PC já existem Python 3.12 e Docker 28.4; faltam uv e Supabase CLI (instalar com confirmação).
+- 2026-12-19: instalados uv 0.14.0 (winget), Scoop e Supabase CLI 3.7.0 (scoop).
+- 2026-12-19: `backend/` com `pyproject.toml` (`package = false`: é uma aplicação, não uma biblioteca) e `uv.lock`. Só se criaram `app/` e `tests/`; as outras pastas do desenho aparecem com as specs que as usam (o git não guarda pastas vazias). Ruff, pyright (modo `strict`) e pytest configurados no `pyproject.toml`.
+- 2026-12-19: `app/config.py`. Descobertas: (1) `APP_ENV` lê-se sempre do ambiente e é passado explicitamente, senão um `.env.local` com `APP_ENV=prod` faria a app julgar-se em prod; (2) `DATABASE_URL` é `SecretStr`, porque leva a palavra-passe e não pode aparecer em logs; (3) o pyright não conhece os argumentos que o pydantic-settings preenche do ambiente (`database_url`, `_env_file`), por isso tem dois `pyright: ignore` comentados. 6 testes.
