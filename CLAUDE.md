@@ -21,3 +21,4 @@ O Miguel está a aprender na prática: explica o porquê de cada escolha, mostra
 - Nunca usar dados reais de utentes fora de prod; nunca guardar texto não mascarado.
 - Fixar versões (lockfile). LiteLLM só atualizado à mão, depois de uns dias.
 - Respostas e textos de UI em português de Portugal.
+- Ponytail ativo em todas as sessões; correr ponytail-review antes de cada commit e ponytail-audit no fim de cada fase.
