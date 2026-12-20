@@ -9,7 +9,7 @@ Objetivo: perguntar num terminal/API e receber uma resposta citada e verificada,
 | Spec | Feature | Estado |
 |---|---|---|
 | [001](001-fundacoes.md) | Fundações do repositório | feita |
-| [002](002-recolha-guias.md) | Recolha e versionamento dos guias | em curso |
+| [002](002-recolha-guias.md) | Recolha e versionamento dos guias | feita |
 | [003](003-parsing-docling.md) | Parsing com Docling e árvore de secções | pronta |
 | [004](004-indexacao.md) | Chunking, embeddings e índice | pronta |
 | [005](005-avaliacao-retrieval.md) | Conjunto de referência e avaliação de retrieval | pronta |

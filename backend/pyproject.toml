@@ -4,8 +4,10 @@ version = "0.1.0"
 description = "RAG sobre os guias práticos da Segurança Social, com resposta sempre citada."
 requires-python = "==3.12.*"
 dependencies = [
+    "httpx>=0.29.0",
     "psycopg[binary,pool]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "pypdf>=7.4.2",
 ]
 
 [tool.uv]

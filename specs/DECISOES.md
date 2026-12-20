@@ -15,7 +15,7 @@ O ponto de partida é o plano de stack (ver `README.md`); aqui só entra o que o
 - **Contexto:** a spec previa ETag/Last-Modified, mas a API do catálogo não os envia. Cada upload no site gera um nome de ficheiro novo (sufixo aleatório), logo um url novo.
 - **Decisão:** url igual ao da versão em vigor → o guia é saltado sem pedido nenhum; url diferente → descarrega-se e o SHA-256 decide se é uma versão nova ou o mesmo PDF reenviado (nesse caso só se atualiza o url).
 - **Porquê:** zero pedidos numa corrida sem mudanças e sem cache HTTP para gerir; o hash continua a ser a verdade.
-- **Alternativa:** pedidos HEAD aos PDFs com ETag/Last-Modified (não verificado se o servidor os envia), à custa de 142 pedidos por corrida.
+- **Alternativa:** pedidos HEAD aos PDFs com `Last-Modified` (os PDFs enviam-no, sem `ETag`; a API do catálogo não envia nenhum), à custa de 142 pedidos por corrida.
 
 ## D-006 · Modelo de dados dos guias (2026-12-20)
 - **Contexto:** a exploração do site (Registo da spec 002) mostrou que o código nem sempre existe nem tem 4 dígitos, que a versão nem sempre está no nome do ficheiro, que não há categorias e que o catálogo mistura guias e FAQ.

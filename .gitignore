@@ -19,6 +19,7 @@ out/
 # Dados locais (PDFs, caches de modelos e embeddings)
 data/
 *.pdf
+!backend/tests/fixtures/*.pdf
 .cache/
 
 # Supabase local
