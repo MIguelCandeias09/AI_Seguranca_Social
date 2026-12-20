@@ -5,6 +5,28 @@ O ponto de partida é o plano de stack (ver `README.md`); aqui só entra o que o
 
 ---
 
+## D-008 · Supabase Storage por REST com httpx, sem o cliente `supabase` (2026-12-20)
+- **Contexto:** a spec 002 só precisa de enviar um PDF para o Storage.
+- **Decisão:** `SupabasePdfStore` faz `POST /storage/v1/object/guias/<chave>` com o `httpx`, que já é usado na recolha. O bucket `guias` (privado, só PDF, 50 MiB) é declarado em `supabase/config.jsonc` para o ambiente local; na cloud cria-se com `supabase seed buckets` (spec 012).
+- **Porquê:** o cliente `supabase` traz auth, realtime e postgrest para um único pedido.
+- **Alternativa:** o pacote `supabase` (ou `storage3`), se o Storage passar a precisar de mais do que enviar e ler ficheiros.
+
+## D-007 · Mudanças detetadas pelo url do catálogo e confirmadas pelo hash (2026-12-20)
+- **Contexto:** a spec previa ETag/Last-Modified, mas a API do catálogo não os envia. Cada upload no site gera um nome de ficheiro novo (sufixo aleatório), logo um url novo.
+- **Decisão:** url igual ao da versão em vigor → o guia é saltado sem pedido nenhum; url diferente → descarrega-se e o SHA-256 decide se é uma versão nova ou o mesmo PDF reenviado (nesse caso só se atualiza o url).
+- **Porquê:** zero pedidos numa corrida sem mudanças e sem cache HTTP para gerir; o hash continua a ser a verdade.
+- **Alternativa:** pedidos HEAD aos PDFs com ETag/Last-Modified (não verificado se o servidor os envia), à custa de 142 pedidos por corrida.
+
+## D-006 · Modelo de dados dos guias (2026-12-20)
+- **Contexto:** a exploração do site (Registo da spec 002) mostrou que o código nem sempre existe nem tem 4 dígitos, que a versão nem sempre está no nome do ficheiro, que não há categorias e que o catálogo mistura guias e FAQ.
+- **Decisão:**
+  - O guia é identificado pelo `id` do item na API (`fonte_id`), que sobrevive aos uploads.
+  - `codigo` opcional, unique só quando existe: se o site trocar os ids, os conflitos falham alto em vez de duplicar guias.
+  - Sem `categoria` (o site não tem); `tipo` com `guia` ou `faq`, que tem um sinal fiável no título. Os guias para entidades não são um tipo: muitos guias "normais" também são para entidades.
+  - Chave no Storage `guias/<fonte_id>/<sha256>.pdf`: existe sempre, mesmo sem código ou versão, e um PDF nunca é sobrescrito por outro.
+- **Porquê:** a chave tem de existir mesmo quando a ficha técnica falha, e nenhum dado pode ser inventado.
+- **Alternativa:** chave por código e `guias/<codigo>/<versao>.pdf`, como no plano inicial; partia com os guias sem código e sobrescrevia PDFs republicados com a mesma versão.
+
 ## D-005 · Sem pull requests na fase pessoal; CI só no `main` (2026-12-20)
 - **Contexto:** projeto de uma pessoa, em uso pessoal (D-004). A PR da spec 001 foi a única: para uma pessoa só, é um passo a mais.
 - **Decisão:** um ramo local por spec (`spec-NNN-nome`), verificações locais (ruff, pyright, pytest) antes do merge, merge `--ff-only` no `main` e push. O CI corre em pushes para o `main` e à mão (`workflow_dispatch`).
