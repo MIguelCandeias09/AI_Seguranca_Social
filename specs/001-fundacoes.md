@@ -1,7 +1,7 @@
 ---
 id: 001
 titulo: Fundações do repositório
-estado: em curso
+estado: feita
 fase: 1
 depende_de: []
 ---
@@ -19,7 +19,7 @@ Ter um repositório onde qualquer peça nova se encaixa sem discussão: estrutur
 - [x] `uv sync` instala tudo e `uv run pytest` passa num clone limpo.
 - [x] `supabase start` levanta Postgres com a extensão `vector` ativa.
 - [x] `uv run python -m app.config` mostra a configuração ativa para `APP_ENV=local`.
-- [ ] Uma pull request corre ruff, pyright e pytest no GitHub Actions.
+- [x] Uma pull request corre ruff, pyright e pytest no GitHub Actions.
 - [x] `.env.local` está no `.gitignore` e existe `.env.example`.
 
 ## Desenho
@@ -74,3 +74,5 @@ Ter um repositório onde qualquer peça nova se encaixa sem discussão: estrutur
 - 2026-12-19: `backend/.env.example` (o `.gitignore` já tinha `.env.*` e `!.env.example`). Descoberto: uma linha `X=` vazia dava `""` em vez de `None`, corrigido com `env_ignore_empty=True` e com teste.
 - 2026-12-19: CI (`.github/workflows/ci.yml`): `uv sync --locked`, ruff (lint e formato), pyright e pytest, com um Postgres `pgvector/pgvector:pg17` como service para o teste `select 1` correr também no CI. Ainda não verificado no GitHub: precisa de push e de uma PR.
 - 2026-12-19: critérios 1, 2, 3 e 5 verificados: clone limpo com `uv sync --locked` dá 9 testes a passar e 1 ignorado (o `select 1`, sem base de dados); `vector` 0.8.2 ativo; `python -m app.config` mostra a configuração com os segredos escondidos; `.env.local` ignorado e `.env.example` no git. 10 testes a passar com o Supabase ligado. Uma "must fix" da revisão (BOM no `.env.local`) revelou-se falso positivo: o python-dotenv já descarta o BOM. Ficou um teste que fixa esse comportamento. Falta o critério 4 (CI numa PR), à espera do primeiro push.
+- 2026-12-20: critério 4 verificado: na PR #1 o CI correu ruff, pyright e pytest e passou; voltou a passar no push para o `main` (merge `480ab8c`). Spec fechada.
+- 2026-12-20: depois do fecho, deixou de haver pull requests e o CI passou a correr só em pushes para o `main` e à mão (D-005).

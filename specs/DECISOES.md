@@ -5,6 +5,13 @@ O ponto de partida é o plano de stack (ver `README.md`); aqui só entra o que o
 
 ---
 
+## D-005 · Sem pull requests na fase pessoal; CI só no `main` (2026-12-20)
+- **Contexto:** projeto de uma pessoa, em uso pessoal (D-004). A PR da spec 001 foi a única: para uma pessoa só, é um passo a mais.
+- **Decisão:** um ramo local por spec (`spec-NNN-nome`), verificações locais (ruff, pyright, pytest) antes do merge, merge `--ff-only` no `main` e push. O CI corre em pushes para o `main` e à mão (`workflow_dispatch`).
+- **Porquê:** menos passos e histórico linear.
+- **Custo:** um erro que escape às verificações locais só aparece depois de chegar ao `main`.
+- **Alternativa:** pull requests com CI obrigatório (ruleset no `main`), a retomar quando entrar outra pessoa ou quando se lançar.
+
 ## D-004 · Primeiro uso pessoal, lançar só depois de testar (2026-12-19)
 - **Contexto:** o Miguel quer testar o sistema várias vezes antes de decidir lançar.
 - **Decisão:** desenvolve-se e testa-se tudo em local, só para uso pessoal. A fase 2 (demo pública e deploy) e tudo o que precise de estar online só avançam quando o Miguel decidir lançar, com base nas opiniões recolhidas.

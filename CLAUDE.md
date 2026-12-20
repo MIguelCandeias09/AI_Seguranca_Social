@@ -12,6 +12,12 @@ O Miguel está a aprender na prática: explica o porquê de cada escolha, mostra
 - Ao terminar: estado `feita`, atualizar `specs/ROADMAP.md`.
 - Repositório sempre organizado e limpo: nada de ficheiros soltos na raiz, temporários ou segredos no git.
 
+## Git
+- O Claude nunca faz commits nem push. Prepara as alterações e sugere os comandos git e a mensagem de commit.
+- Um ramo por spec (`spec-NNN-nome`). Sem pull requests por agora (D-005).
+- Antes do merge, em `backend/`: `uv run ruff check .`, `uv run ruff format --check .`, `uv run pyright`, `uv run pytest -rs`.
+- Merge: `git switch main`, `git merge --ff-only spec-NNN-nome`, `git push` (o CI corre aqui), `git branch -d spec-NNN-nome`.
+
 ## Regras técnicas
 - Python 3.12 + uv, ruff, pyright, pytest. Frontend em TypeScript + pnpm.
 - Configuração só por variáveis (`APP_ENV`, `DATABASE_URL`, `LLM_PROVIDER`, ...). O mesmo código corre em local, dev e prod.
